@@ -3,19 +3,30 @@
   display: inline-block;
 }
 
-.showDownloadsButton {
+.showDownloadsButton, .downloadFileButton {
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: .5rem;
   padding: 8px 14px;
   width: 100%;
+  background-color: #dddddd;
   cursor: pointer;
 
   & .showDownloadsText {
-
   }
 
   & .showDownloadsIcon {
-    margin-left: auto;
+    
+  }
+}
+
+.showDownloadsButton {
+  border: 1px solid #bbbbbb;
+
+  &:hover {
+    background-color: #cccccc;
+    border: 1px solid #aaaaaa;
   }
 }
 
@@ -27,24 +38,25 @@
   margin-top: 4px;
   list-style: none;
   background-color: #ffffff;
-  border: 1px solid #cccccc;
   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   z-index: 1000;
 
   & .dropdownItem {
+    border-left: 1px solid #cccccc;
+    border-right: 1px solid #cccccc;
     border-bottom: 1px solid #cccccc;
 
-    &:last-of-type {
-      border-bottom: none;
+    &:first-of-type {
+      border-top: 1px solid #cccccc;
+    }
+
+    &:hover {
+      background-color: #dddddd;
+      border: 1px solid #aaaaaa;
     }
   }
 
   & .downloadFileButton {
-    width: 100%;
-    padding: 8px 14px;
-    border: none;
     background: none;
-    text-align: left;
-    cursor: pointer;
   }
 }

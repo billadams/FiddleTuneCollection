@@ -1,6 +1,6 @@
 import {useState, useRef, useEffect} from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
+import { faChevronDown, faChevronUp, faDownload } from '@fortawesome/free-solid-svg-icons';
 import styles from './FileDownloadDropdown.module.css';
 
 interface DownloadOption {
@@ -70,6 +70,7 @@ function FileDownloadDropdown({ options }: FileDownloadDropdownProps) {
           onClick={() => handleDownload(option)}
           className={styles.showDownloadsButton}
             >
+              <FontAwesomeIcon icon={faDownload} />
               {downloading === option.label ? 'Downloading...' : 'Download Sheet Music'}
           </button>
           ))}
@@ -106,6 +107,7 @@ function FileDownloadDropdown({ options }: FileDownloadDropdownProps) {
                     onClick={() => handleDownload(option)}
                     className={styles.downloadFileButton}
                     >
+                      <FontAwesomeIcon icon={faDownload} />
                       {downloading === option.label ? 'Downloading...' : option.label}
                     </button>
                   </li>
