@@ -82,7 +82,7 @@ function FileDownloadDropdown({ options }: FileDownloadDropdownProps) {
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           aria-haspopup='menu'
-          className={styles.showDownloadsButton}
+          className={`${styles.showDownloadsButton} ${isOpen ? styles.showDownsloadsOpen : ''}`}
             >
               <div className={styles.showDownloadsText} >Download Sheet Music</div>
               <div className={styles.showDownloadsIcon}>

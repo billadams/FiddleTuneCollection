@@ -30,6 +30,10 @@
   }
 }
 
+.showDownsloadsOpen {
+  background-color: #cccccc;
+}
+
 .dropdown {
   position: absolute;
   top: 100%;
