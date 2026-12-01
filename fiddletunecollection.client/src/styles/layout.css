@@ -23,7 +23,6 @@ body {
 
 .header {
   padding: 1rem;
-  margin-bottom: 2rem;
   background-color: #0b1f22;
   color: #ffffff;
 
@@ -50,6 +49,7 @@ body {
     display: grid;
     gap: 1.5%;
     grid-template-columns: 3fr 9fr;
+    grid-template-rows: 1fr max-content;
     width: unset;
     margin: unset;
     padding: 0 1%;
