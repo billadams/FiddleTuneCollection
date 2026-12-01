@@ -64,6 +64,7 @@ function FileDownloadDropdown({ options }: FileDownloadDropdownProps) {
       <>
         {options.map((option) => (
         <button
+          key={option.filename}
           type='button'
           role='menuitem'
           disabled={downloading !== null}
