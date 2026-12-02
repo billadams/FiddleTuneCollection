@@ -5,7 +5,7 @@ function Toolbar() {
     <div className={styles.toolbar}>
       <div className='toolbar__item'>
         <label htmlFor='search'>Search</label>
-        <input type='search' id='search' placeholder='Search...' />
+        <input type='search' id='search' className={styles.searchButton} placeholder='Search...' />
       </div>
     </div>
   );
