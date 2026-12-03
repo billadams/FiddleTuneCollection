@@ -6,14 +6,19 @@ import styles from './Toolbar.module.css';
 function Toolbar() {
   const [searchHasFocus, setSearchHasFocus] = useState(false);
 
-  const searchRef = useRef(null);
+  const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-  // Set up event listener for '/' keypress to focus on the search input.
-  
-  return () => {
-    // Clean up the event listener when the component unmounts.
-  };
+      const handleKeyDown = (event: KeyboardEvent) => {
+      // Forward '/' key press to focus the search input.
+      if (event.key === '/') {
+        event.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
 }, []);
 
   function handleSearchFocus() {
