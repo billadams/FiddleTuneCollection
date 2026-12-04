@@ -49,7 +49,11 @@ function SongCard({ headingLevel, song }: SongCardProps) {
   return (
       <div className={styles.card} key={`${song.title}-${song.id}`}>
         <div className={styles.imageWrapper}>
-          <img src={'https://placehold.co/275x275'} alt={`${song.title} cover art`} className={styles.coverArt} width='275' height='275' />
+        {song.coverArtFile ?
+            <img src='' alt={`${song.title} cover art`} className={styles.coverArt} width='275' height='275' />
+          :
+            <img src={'https://placehold.co/275x275'} alt={`${song.title} cover art`} className={styles.coverArt} width='275' height='275' />
+          }
         </div>
         <Heading text={song.title} headingLevel={headingLevel} classNames={styles.heading} />
         <div className={styles.body}>

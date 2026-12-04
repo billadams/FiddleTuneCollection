@@ -10,7 +10,7 @@ function Toolbar() {
 
   useEffect(() => {
       const handleKeyDown = (event: KeyboardEvent) => {
-      // Forward '/' key press to focus the search input.
+      // Forward slash '/' key press to focus the search input.
       if (event.key === '/') {
         event.preventDefault();
         searchRef.current?.focus();
