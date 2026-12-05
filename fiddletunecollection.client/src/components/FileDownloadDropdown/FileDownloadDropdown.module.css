@@ -1,66 +1,66 @@
 .container {
-  position: relative;
-  display: inline-block;
+    position: relative;
+    display: inline-block;
 }
 
-.showDownloadsButton, .downloadFileButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  padding: 8px 14px;
-  width: 100%;
-  background-color: #dddddd;
-  cursor: pointer;
+.showDownloadsButton,
+.downloadFileButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 8px 14px;
+    width: 100%;
+    background-color: #dddddd;
+    cursor: pointer;
 
-  & .showDownloadsText {
-  }
+    & .showDownloadsText {
+    }
 
-  & .showDownloadsIcon {
-    
-  }
+    & .showDownloadsIcon {
+    }
 }
 
 .showDownloadsButton {
-  border: 1px solid #bbbbbb;
+    border: 1px solid #bbbbbb;
 
-  &:hover {
-    background-color: #cccccc;
-    border: 1px solid #aaaaaa;
-  }
+    &:hover {
+        background-color: #cccccc;
+        border: 1px solid #aaaaaa;
+    }
 }
 
 .showDownsloadsOpen {
-  background-color: #cccccc;
+    background-color: #cccccc;
 }
 
 .dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  margin-top: 4px;
-  list-style: none;
-  background-color: #ffffff;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  z-index: 1000;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    margin-top: 4px;
+    list-style: none;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
 
-  & .dropdownItem {
-    border-left: 1px solid #cccccc;
-    border-right: 1px solid #cccccc;
-    border-bottom: 1px solid #cccccc;
+    & .dropdownItem {
+        border-left: 1px solid #cccccc;
+        border-right: 1px solid #cccccc;
+        border-bottom: 1px solid #cccccc;
 
-    &:first-of-type {
-      border-top: 1px solid #cccccc;
+        &:first-of-type {
+            border-top: 1px solid #cccccc;
+        }
+
+        &:hover {
+            background-color: #dddddd;
+            border: 1px solid #aaaaaa;
+        }
     }
 
-    &:hover {
-      background-color: #dddddd;
-      border: 1px solid #aaaaaa;
+    & .downloadFileButton {
+        background: none;
     }
-  }
-
-  & .downloadFileButton {
-    background: none;
-  }
 }

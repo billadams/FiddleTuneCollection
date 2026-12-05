@@ -1,7 +1,5 @@
 function Search() {
-  return (
-    <p>Search</p>
-  );
+    return <p>Search</p>;
 }
 
 export default Search;

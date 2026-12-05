@@ -5,15 +5,13 @@ import './styles/reset.css';
 import './styles/layout.css';
 
 function App() {
-
-  return (
-    <div className='page'>
-      <Header />
-      <Page />
-      <Footer />
-    </div>
-  )
+    return (
+        <div className='page'>
+            <Header />
+            <Page />
+            <Footer />
+        </div>
+    );
 }
 
 export default App;
-     
