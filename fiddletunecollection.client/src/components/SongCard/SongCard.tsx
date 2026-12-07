@@ -1,6 +1,7 @@
 import AudioPlayer from '../AudioPlayer/AudioPlayer';
 import Heading from '../Heading/Heading';
 import FileDownloadDropdown from '../FileDownloadDropdown/FileDownloadDropdown';
+import VideoPlayer from '../VideoPlayer/VideoPlayer';
 import styles from './SongCard.module.css';
 
 interface Url {
@@ -8,21 +9,25 @@ interface Url {
     target: '_blank';
 }
 
+interface IVideo {
+    url: string;
+}
+
 interface IFile {
     id: number;
     fileName: string;
 }
 
-interface IFileDownload extends IFile {
+interface IFileDownload {
     label: string;
     downloadTypeID: number;
     downloadType: string;
 }
 
-interface AudioFile extends IFileDownload {}
-interface CoverArtFile extends IFileDownload {}
-interface SheetMusicFile extends IFileDownload {}
-interface VideoFile extends IFileDownload {}
+interface AudioFile extends IFileDownload, IFile {}
+interface CoverArtFile extends IFileDownload, IFile {}
+interface SheetMusicFile extends IFileDownload, IFile {}
+interface VideoFile extends IVideo {}
 
 interface Filter {
     name: string;
@@ -56,6 +61,8 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                         width='275'
                         height='275'
                     />
+                ) : song.title === 'fd' ? (
+                    <VideoPlayer url='https://youtu.be/olWfTJ9qYkQ?si=sMGuGLDpFVVm4fvQ' />
                 ) : (
                     <img
                         src={'https://placehold.co/275x275'}

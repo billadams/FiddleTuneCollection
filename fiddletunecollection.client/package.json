@@ -17,6 +17,7 @@
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
         "react-h5-audio-player": "4.0.0-rc.5",
+        "react-player": "^3.4.0",
         "react-router": "^8.4.0"
     },
     "devDependencies": {
