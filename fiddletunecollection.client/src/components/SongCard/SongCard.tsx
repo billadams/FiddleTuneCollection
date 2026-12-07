@@ -61,7 +61,7 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                         width='275'
                         height='275'
                     />
-                ) : song.title === 'fd' ? (
+                ) : song.title === 'Moses Hoe Your Corn' ? (
                     <VideoPlayer url='https://youtu.be/olWfTJ9qYkQ?si=sMGuGLDpFVVm4fvQ' />
                 ) : (
                     <img
