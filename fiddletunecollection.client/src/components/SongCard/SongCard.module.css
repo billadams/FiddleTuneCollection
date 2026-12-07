@@ -1,4 +1,5 @@
 .card {
+    flex: 1 1;
     border: 1px solid #e5e4e7;
     padding: 1%;
     margin-bottom: 1rem;
@@ -9,13 +10,18 @@
 }
 
 .imageWrapper {
-    height: 275px;
-    width: 275px;
+  display: flex;
+  justify-content: center;
+}
+
+.videoWrapper {
+  height: 253.13px;
+  width: 450px;
 }
 
 .coverArt {
-    height: 275px;
-    width: 275px;
+  height: 253.13px;
+  width: 253.13px;
 }
 
 .body {

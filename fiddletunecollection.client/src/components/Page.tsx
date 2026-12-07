@@ -10,7 +10,7 @@ function Page() {
                 <main>
                     <Index />
                 </main>
-                <Sidebar />
+                {/* <Sidebar /> */}
             </div>
         </div>
     );

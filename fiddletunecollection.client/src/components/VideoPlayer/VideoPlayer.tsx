@@ -19,11 +19,11 @@ interface VideoPlayerProps {
 
 function VideoPlayer({ url }: VideoPlayerProps) {
     return (
-        <MediaController style={{ width: '100', aspectRatio: '16/9' }}>
+        <MediaController style={{ width: '100%', aspectRatio: '16/9' }}>
             <ReactPlayer
                 slot='media'
                 src={url}
-                controls={false}
+                controls={true}
                 style={{ width: '100%', height: '100%' }}
             />
             <MediaControlBar>
