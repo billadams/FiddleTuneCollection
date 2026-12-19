@@ -4,7 +4,7 @@ import FileDownloadDropdown from '../FileDownloadDropdown/FileDownloadDropdown';
 import VideoPlayer from '../VideoPlayer/VideoPlayer';
 import styles from './SongCard.module.css';
 
-interface Url {
+interface Link {
     href: string;
     target: '_blank';
 }
