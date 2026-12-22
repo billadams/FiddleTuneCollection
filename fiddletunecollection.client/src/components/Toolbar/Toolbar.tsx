@@ -4,9 +4,10 @@ import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import styles from './Toolbar.module.css';
 
 function Toolbar() {
-    const [searchHasFocus, setSearchHasFocus] = useState(false);
+    const [searchHasFocus, setSearchHasFocus] = useState<boolean>(false);
 
     const searchRef = useRef<HTMLInputElement>(null);
+    const toolbarRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
@@ -21,16 +22,39 @@ function Toolbar() {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, []);
 
-    function handleSearchFocus() {
+    useEffect(() => {
+       const handleScroll = () => {
+        const toolbar = toolbarRef?.current?.getBoundingClientRect();
+
+        if (!toolbar) {
+          return;
+        }
+
+        const hasCssStickyClass = toolbarRef.current?.classList.contains(`${styles['toolbar--isSticky']}`);
+
+        if (toolbar.top <= 0 && !hasCssStickyClass) {
+            toolbarRef.current?.classList.add(`${styles['toolbar--isSticky']}`);
+        }
+
+        if (toolbar.top > 0 && hasCssStickyClass) {
+          toolbarRef.current?.classList.remove(`${styles['toolbar--isSticky']}`);
+        }
+      };
+
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    function handleSearchFocus(): void {
         setSearchHasFocus(true);
     }
 
-    function handleSearchBlur() {
+    function handleSearchBlur(): void {
         setSearchHasFocus(false);
     }
 
     return (
-        <div className={styles.toolbar}>
+        <div ref={toolbarRef} className={`${styles.toolbar}`}>
             <div className={styles['toolbar__item']}>
                 <label
                     htmlFor='search'

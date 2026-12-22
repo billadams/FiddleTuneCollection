@@ -8,9 +8,9 @@ public class FileController : ControllerBase
 {
   private readonly string _fileStorageDirectory;
 
-  public FileController(IWebHostEnvironment env, IConfiguration configuration)
+  public FileController(IConfiguration configuration)
   {
-    _fileStorageDirectory = configuration["FileStorage:UploadDirectory"] ?? throw new InvalidOperationException("UploadDirectory is not configured.");
+    _fileStorageDirectory = configuration["FileStorage:Directory"] ?? throw new InvalidOperationException("File storage directory is not configured.");
   }
 
   [HttpGet("download/{fileName}")]
@@ -48,12 +48,13 @@ public class FileController : ControllerBase
     Directory.CreateDirectory(_fileStorageDirectory);
 
     var safeFileName = $"{Guid.NewGuid()}{ext}";
-    var filePath = Path.Combine(_fileStorageDirectory, safeFileName);
+    var filePath = Path.Combine(_fileStorageDirectory, "Uploads", safeFileName);
 
     await using var stream = new FileStream(filePath, FileMode.Create);
     await file.CopyToAsync(stream);
 
     // Save metadata to DB.
+    // Assign a guid to each file as they're uploaded and store the guid in the DB along with the original file name and other metadata. Then, when a user requests to download a file, look up the guid in the DB to retrieve the original file name and other metadata.
 
     return Ok(new { FileName = safeFileName, OriginalName = file.FileName, Size = file.Length });
   }
