@@ -9,7 +9,11 @@ interface HeadingProps {
 
 function Heading({ text, headingLevel, classNames }: HeadingProps) {
     const Heading = `h${headingLevel}` as keyof JSX.IntrinsicElements;
-    return <Heading className={`${classNames ?? ''} ${styles.mainHeading}`}>{text}</Heading>;
+    return (
+        <Heading className={`${classNames ?? ''} ${styles.mainHeading}`}>
+            {text}
+        </Heading>
+    );
 }
 
 export default Heading;

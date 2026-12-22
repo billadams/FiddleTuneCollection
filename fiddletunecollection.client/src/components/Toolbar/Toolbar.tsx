@@ -23,26 +23,32 @@ function Toolbar() {
     }, []);
 
     useEffect(() => {
-       const handleScroll = () => {
-        const toolbar = toolbarRef?.current?.getBoundingClientRect();
+        const handleScroll = () => {
+            const toolbar = toolbarRef?.current?.getBoundingClientRect();
 
-        if (!toolbar) {
-          return;
-        }
+            if (!toolbar) {
+                return;
+            }
 
-        const hasCssStickyClass = toolbarRef.current?.classList.contains(`${styles['toolbar--isSticky']}`);
+            const hasCssStickyClass = toolbarRef.current?.classList.contains(
+                `${styles['toolbar--isSticky']}`
+            );
 
-        if (toolbar.top <= 0 && !hasCssStickyClass) {
-            toolbarRef.current?.classList.add(`${styles['toolbar--isSticky']}`);
-        }
+            if (toolbar.top <= 0 && !hasCssStickyClass) {
+                toolbarRef.current?.classList.add(
+                    `${styles['toolbar--isSticky']}`
+                );
+            }
 
-        if (toolbar.top > 0 && hasCssStickyClass) {
-          toolbarRef.current?.classList.remove(`${styles['toolbar--isSticky']}`);
-        }
-      };
+            if (toolbar.top > 0 && hasCssStickyClass) {
+                toolbarRef.current?.classList.remove(
+                    `${styles['toolbar--isSticky']}`
+                );
+            }
+        };
 
-      window.addEventListener('scroll', handleScroll);
-      return () => window.removeEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     function handleSearchFocus(): void {

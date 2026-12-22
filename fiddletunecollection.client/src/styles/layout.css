@@ -43,10 +43,14 @@ body {
 }
 
 .content {
-    width: 97%;
-    margin: 0 1.5%;
+    width: 95%;
+    margin: 0 2.5%;
 
-/*    @media screen and (min-width: 768px) {
+    @media screen and (min-width: 768px) {
+        width: 97%;
+        margin: 0 1.5%;
+    }
+    /*    @media screen and (min-width: 768px) {
         display: grid;
         gap: 1.5%;
         grid-template-columns: 3fr 9fr;

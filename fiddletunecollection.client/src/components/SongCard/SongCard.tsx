@@ -52,33 +52,33 @@ export interface SongCardProps {
 function SongCard({ headingLevel, song }: SongCardProps) {
     return (
         <div className={styles.card} key={`${song.title}-${song.id}`}>
-          {song.title === 'Moses Hoe Your Corn' ?
-            <div className={styles.videoWrapper}>
-              <VideoPlayer url='https://youtu.be/olWfTJ9qYkQ?si=sMGuGLDpFVVm4fvQ' />
-            </div>
-            :
-            <div className={styles.imageWrapper}>
-                {song.coverArtFile ? (
-                    <img
-                        src=''
-                        alt={`${song.title} cover art`}
-                        className={styles.coverArt}
-                        width='253'
-                        height='253'
-                    />
-                ) : song.title === 'Moses Hoe Your Corn' ? (
+            {song.title === 'Moses Hoe Your Corn' ? (
+                <div className={styles.videoWrapper}>
                     <VideoPlayer url='https://youtu.be/olWfTJ9qYkQ?si=sMGuGLDpFVVm4fvQ' />
-                ) : (
-                    <img
-                        src={'https://placehold.co/275x275'}
-                        alt={`${song.title} cover art`}
-                        className={styles.coverArt}
-                        width='253'
-                        height='253'
-                    />
-                )}
-            </div>
-            }
+                </div>
+            ) : (
+                <div className={styles.imageWrapper}>
+                    {song.coverArtFile ? (
+                        <img
+                            src=''
+                            alt={`${song.title} cover art`}
+                            className={styles.coverArt}
+                            width='253'
+                            height='253'
+                        />
+                    ) : song.title === 'Moses Hoe Your Corn' ? (
+                        <VideoPlayer url='https://youtu.be/olWfTJ9qYkQ?si=sMGuGLDpFVVm4fvQ' />
+                    ) : (
+                        <img
+                            src={'https://placehold.co/275x275'}
+                            alt={`${song.title} cover art`}
+                            className={styles.coverArt}
+                            width='253'
+                            height='253'
+                        />
+                    )}
+                </div>
+            )}
             <Heading
                 text={song.title}
                 headingLevel={headingLevel}

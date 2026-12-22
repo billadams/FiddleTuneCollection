@@ -10,18 +10,20 @@
 }
 
 .imageWrapper {
-  display: flex;
-  justify-content: center;
+    display: flex;
+    justify-content: center;
 }
 
-.videoWrapper {
-  height: 253.13px;
-  width: 450px;
+@media screen and (min-width: 768px) {
+    .videoWrapper {
+        height: 253.13px;
+        width: 450px;
+    }
 }
 
 .coverArt {
-  height: 253.13px;
-  width: 253.13px;
+    height: 253.13px;
+    width: 253.13px;
 }
 
 .body {
