@@ -38,13 +38,25 @@ public class Database
     while (reader.Read())
     {
       int songID = reader.GetInt32(reader.GetOrdinal("SongID"));
+      Guid songGuid = reader.GetGuid(reader.GetOrdinal("SongGuid"));
       var title = reader.GetString(reader.GetOrdinal("Title"));
-      string? filename = reader.IsDBNull(reader.GetOrdinal("Filename")) ? null : reader.GetString(reader.GetOrdinal("Filename"));
-      string? label = reader.IsDBNull(reader.GetOrdinal("Label")) ? null : reader.GetString(reader.GetOrdinal("Label"));
-      int? downloadTypeID = reader.IsDBNull(reader.GetOrdinal("DownloadTypeID")) ? null : reader.GetInt32(reader.GetOrdinal("DownloadTypeID"));
-      string? downloadType = reader.IsDBNull(reader.GetOrdinal("DownloadType")) ? null : reader.GetString(reader.GetOrdinal("DownloadType"));
+      Guid? filename = reader.IsDBNull(reader.GetOrdinal("Filename")) ? null : reader.GetGuid(reader.GetOrdinal("Filename"));
+      int? resourceTypeID = reader.IsDBNull(reader.GetOrdinal("ResourceTypeID")) ? null : reader.GetInt32(reader.GetOrdinal("ResourceTypeID"));
+      string? resourceType = reader.IsDBNull(reader.GetOrdinal("ResourceType")) ? null : reader.GetString(reader.GetOrdinal("ResourceType"));
+      string? songKey = reader.IsDBNull(reader.GetOrdinal("SongKey")) ? null : reader.GetString(reader.GetOrdinal("SongKey"));
 
-      var song = new SongDataModel(songID, title, filename, label, downloadTypeID, downloadType);
+      ResourceDataModel? resource = null;
+      if (filename.HasValue && resourceTypeID.HasValue && !string.IsNullOrWhiteSpace(resourceType))
+      {
+        resource = new ResourceDataModel
+        {
+          Filename = filename.Value,
+          ResourceTypeID = resourceTypeID.Value,
+          ResourceType = resourceType
+        };
+      }
+
+      var song = new SongDataModel(songID, songGuid, title, songKey, resource);
 
       songs.Add(song);
     }

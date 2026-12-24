@@ -1,4 +1,4 @@
-import Sidebar from './Sidebar/Sidebar';
+// import Sidebar from './Sidebar/Sidebar';
 import Toolbar from './Toolbar/Toolbar';
 import Index from '../pages/Index';
 

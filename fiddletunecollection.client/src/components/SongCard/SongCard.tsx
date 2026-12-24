@@ -4,6 +4,7 @@ import FileDownloadDropdown from '../FileDownloadDropdown/FileDownloadDropdown';
 import VideoPlayer from '../VideoPlayer/VideoPlayer';
 import styles from './SongCard.module.css';
 
+// @ts-ignore
 interface Link {
     href: string;
     target: '_blank';
@@ -18,16 +19,16 @@ interface IFile {
     fileName: string;
 }
 
-interface IFileDownload {
+interface IFileResource {
     label: string;
     downloadTypeID: number;
     downloadType: string;
 }
 
-interface AudioFile extends IFileDownload, IFile {}
-interface CoverArtFile extends IFileDownload, IFile {}
-interface SheetMusicFile extends IFileDownload, IFile {}
-interface VideoFile extends IVideo {}
+interface AudioFile extends IFileResource, IFile {}
+interface CoverArtFile extends IFileResource, IFile {}
+interface SheetMusicFile extends IFileResource, IFile {}
+interface Video extends IVideo {}
 
 interface Filter {
     name: string;
@@ -41,7 +42,7 @@ export interface Song {
     filters?: Filter[];
     sheetMusicFiles?: SheetMusicFile[];
     title: string;
-    videoFiles?: VideoFile[];
+    video?: Video;
 }
 
 export interface SongCardProps {

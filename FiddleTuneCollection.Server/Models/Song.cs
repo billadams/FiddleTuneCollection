@@ -1,12 +1,12 @@
-﻿using FiddleTuneCollection.Server.Models.File;
+﻿using FiddleTuneCollection.Server.Models.Resources;
 
 namespace FiddleTuneCollection.Server.Models;
 
 public class Song
 {
-  const short AudioDownloadTypeID = 1;
-  const short SheetMusicDownloadTypeID = 2;
-  const short VideoDownloadTypeID = 3;
+  const short AudioResourceTypeID = 1;
+  const short SheetMusicResourceTypeID = 2;
+  const short VideoResourceTypeID = 3;
 
   public int ID { get; set; }
   public List<AudioFile>? AudioFiles { get; set; }
@@ -14,11 +14,11 @@ public class Song
   public List<Filter>? Filters { get; set; }
   public List<SheetMusicFile>? SheetMusicFiles { get; set; }
   public required string Title { get; set; }
-  public List<VideoFile>? VideoFiles { get; set; }
+  public Video? Video { get; set; }
 
   public Song() { }
 
-  public Song(int id, List<AudioFile>? audioFiles, CoverArtFile? coverArtFile, List<Filter>? filters, List<SheetMusicFile>? sheetMusicFiles, string title, List<VideoFile>? videoFiles)
+  public Song(int id, List<AudioFile>? audioFiles, CoverArtFile? coverArtFile, List<Filter>? filters, List<SheetMusicFile>? sheetMusicFiles, string title, Video? video)
   {
     ID = id;
     AudioFiles = audioFiles;
@@ -26,7 +26,7 @@ public class Song
     Filters = filters;
     SheetMusicFiles = sheetMusicFiles;
     Title = title;
-    VideoFiles = videoFiles;
+    Video = video;
   }
 
   public static List<Song> GetSongs()
@@ -35,7 +35,7 @@ public class Song
     var songDataModels = database.GetAllSongs();
     var songs = new List<Song>();
 
-    var groupedSongDataModels = songDataModels.GroupBy(s => s.SongID);
+    var groupedSongDataModels = songDataModels.GroupBy(s => s.SongGuid);
 
     songs = [.. groupedSongDataModels.Select(group =>
     {
@@ -48,20 +48,23 @@ public class Song
 
       foreach (var songDataModel in group)
       {
-        if (songDataModel.DownloadTypeID == AudioDownloadTypeID && !string.IsNullOrWhiteSpace(songDataModel.Filename))
-        {
-          song.AudioFiles ??= new List<AudioFile>();
-          song.AudioFiles.Add(new AudioFile(songDataModel.Filename, songDataModel.Label, songDataModel.DownloadTypeID.Value, songDataModel.DownloadType));
-        }
-        else if (songDataModel.DownloadTypeID == VideoDownloadTypeID && !string.IsNullOrWhiteSpace(songDataModel.Filename))
-        {
-          song.VideoFiles ??= new List<VideoFile>();
-          song.VideoFiles.Add(new VideoFile(songDataModel.Filename, songDataModel.Label, songDataModel.DownloadTypeID.Value, songDataModel.DownloadType));
-        }
-        else if (songDataModel.DownloadTypeID == SheetMusicDownloadTypeID && !string.IsNullOrWhiteSpace(songDataModel.Filename))
-        {
-          song.SheetMusicFiles ??= new List<SheetMusicFile>();
-          song.SheetMusicFiles.Add(new SheetMusicFile(songDataModel.Filename, songDataModel.Label, songDataModel.DownloadTypeID.Value, songDataModel.DownloadType));
+        if (songDataModel.Resource is not null) {
+          var resource = songDataModel.Resource;
+
+          if (resource.ResourceTypeID == AudioResourceTypeID)
+            {
+              song.AudioFiles ??= new List<AudioFile>();
+              song.AudioFiles.Add(new AudioFile(resource.Filename, songDataModel.Title, resource.ResourceTypeID, resource.ResourceType));
+            }
+            else if (resource.ResourceTypeID == VideoResourceTypeID)
+            {
+              song.Video = new Video(resource.Filename.ToString());
+            }
+            else if (resource.ResourceTypeID == SheetMusicResourceTypeID)
+            {
+              song.SheetMusicFiles ??= new List<SheetMusicFile>();
+              song.SheetMusicFiles.Add(new SheetMusicFile(resource.Filename, songDataModel.Title, resource.ResourceTypeID, resource.ResourceType));
+            }
         }
       }
 

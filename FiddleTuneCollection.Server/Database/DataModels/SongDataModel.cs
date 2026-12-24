@@ -3,19 +3,17 @@
 public class SongDataModel
 {
   public int SongID { get; set; }
+  public Guid SongGuid { get; set; }
   public string Title { get; set; }
-  public string? Filename { get; set; }
-  public string? Label { get; set; }
-  public int? DownloadTypeID { get; set; }
-  public string? DownloadType { get; set; }
+  public string? Key { get; set; }
+  public ResourceDataModel? Resource { get; set; }
 
-  public SongDataModel(int songID, string title, string? filename, string? label, int? downloadTypeID, string? downloadType)
+  public SongDataModel(int songID, Guid songGuid, string title, string? key, ResourceDataModel? resource = null)
   {
     SongID = songID;
+    SongGuid = songGuid;
     Title = title;
-    Filename = filename;
-    Label = label;
-    DownloadTypeID = downloadTypeID;
-    DownloadType = downloadType;
+    Key = key;
+    Resource = resource;
   }
 }

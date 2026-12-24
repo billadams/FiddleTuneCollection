@@ -10,6 +10,7 @@ interface FiltersProps {
     handleFilterClick?: (name: string, value: string) => void;
 }
 
+// @ts-ignore
 function Filters({ filters, handleFilterClick }: FiltersProps) {
     function handleClick(name: string, value: string) {
         // handleFilterClick(name, value);

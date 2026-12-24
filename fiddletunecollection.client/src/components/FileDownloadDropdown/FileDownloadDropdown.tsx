@@ -3,8 +3,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
     faChevronDown,
     faChevronUp,
-    faDownload,
-    faFile,
     faFileArrowDown,
 } from '@fortawesome/free-solid-svg-icons';
 import styles from './FileDownloadDropdown.module.css';

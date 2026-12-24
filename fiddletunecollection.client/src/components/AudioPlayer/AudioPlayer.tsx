@@ -9,7 +9,7 @@ function AudioPlayer({ fileName }: AudioPlayerProps) {
     const audioUrl = `${import.meta.env.VITE_API_BASE_URL}/api/audio/${fileName}`;
 
     return (
-        <Rh5AudioPlayer src={audioUrl} onPlay={(e) => console.log('onPlay')} />
+        <Rh5AudioPlayer src={audioUrl} onPlay={() => console.log('onPlay')} />
     );
 }
 

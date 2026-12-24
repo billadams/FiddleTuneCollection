@@ -4,6 +4,7 @@ import Heading from '../components/Heading/Heading';
 import { type Song } from '../components/SongCard/SongCard';
 import SongCollection from '../components/SongCollection/SongCollection';
 
+// @ts-ignore
 export async function loader(req: LoaderFunctionArgs) {
     const songs: Array<Song> = await GetSongs();
 
