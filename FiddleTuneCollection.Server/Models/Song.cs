@@ -8,25 +8,37 @@ public class Song
   const short SheetMusicResourceTypeID = 2;
   const short VideoResourceTypeID = 3;
 
-  public int ID { get; set; }
-  public List<AudioFile>? AudioFiles { get; set; }
-  public CoverArtFile? CoverArtFile { get; set; }
-  public List<Filter>? Filters { get; set; }
-  public List<SheetMusicFile>? SheetMusicFiles { get; set; }
+  public int SongID { get; set; }
+  public Guid SongGuid { get; set; }
+  public string? Key { get; set; }
+  public Resources.Resources? Resources { get; set; }
   public required string Title { get; set; }
-  public Video? Video { get; set; }
+  //public List<Filter>? Filters { get; set; }
+  //public List<AudioFile>? AudioFiles { get; set; }
+  //public CoverArtFile? CoverArtFile { get; set; }
+  //public List<SheetMusicFile>? SheetMusicFiles { get; set; }
+  //public Video? Video { get; set; }
 
   public Song() { }
 
-  public Song(int id, List<AudioFile>? audioFiles, CoverArtFile? coverArtFile, List<Filter>? filters, List<SheetMusicFile>? sheetMusicFiles, string title, Video? video)
+  //public Song(int songID, List<AudioFile>? audioFiles, CoverArtFile? coverArtFile, List<Filter>? filters, List<SheetMusicFile>? sheetMusicFiles, string title, Video? video)
+  //{
+  //  SongID = songID;
+  //  AudioFiles = audioFiles;
+  //  CoverArtFile = coverArtFile;
+  //  Filters = filters;
+  //  SheetMusicFiles = sheetMusicFiles;
+  //  Title = title;
+  //  Video = video;
+  //}
+
+  public Song(int songID, Guid songGuid, string? key, Resources.Resources? resources, string title)
   {
-    ID = id;
-    AudioFiles = audioFiles;
-    CoverArtFile = coverArtFile;
-    Filters = filters;
-    SheetMusicFiles = sheetMusicFiles;
+    SongID = songID;
+    SongGuid = songGuid;
+    Key = key;
+    Resources = resources;
     Title = title;
-    Video = video;
   }
 
   public static List<Song> GetSongs()
@@ -42,28 +54,31 @@ public class Song
       var firstSongDataModel = group.First();
       var song = new Song()
       {
-        ID = firstSongDataModel.SongID,
+        SongID = firstSongDataModel.SongID,
         Title = firstSongDataModel.Title
       };
 
       foreach (var songDataModel in group)
       {
         if (songDataModel.Resource is not null) {
-          var resource = songDataModel.Resource;
+          var resourceDataModel = songDataModel.Resource;
+          var resources =  new Resources.Resources();
 
-          if (resource.ResourceTypeID == AudioResourceTypeID)
+          if (resourceDataModel.ResourceTypeID == AudioResourceTypeID)
             {
-              song.AudioFiles ??= new List<AudioFile>();
-              song.AudioFiles.Add(new AudioFile(resource.Filename, songDataModel.Title, resource.ResourceTypeID, resource.ResourceType));
+              var audioFiles = new List<AudioFile>();
+              audioFiles.Add(new AudioFile(resourceDataModel.Filename, songDataModel.Title, resourceDataModel.ResourceTypeID, resourceDataModel.ResourceType));
+
+              resources.AudioFiles = audioFiles;
             }
-            else if (resource.ResourceTypeID == VideoResourceTypeID)
+            else if (resourceDataModel.ResourceTypeID == VideoResourceTypeID)
             {
-              song.Video = new Video(resource.Filename.ToString());
+              resources.Video = new Video(resourceDataModel.Filename.ToString());
             }
-            else if (resource.ResourceTypeID == SheetMusicResourceTypeID)
+            else if (resourceDataModel.ResourceTypeID == SheetMusicResourceTypeID)
             {
               song.SheetMusicFiles ??= new List<SheetMusicFile>();
-              song.SheetMusicFiles.Add(new SheetMusicFile(resource.Filename, songDataModel.Title, resource.ResourceTypeID, resource.ResourceType));
+              song.SheetMusicFiles.Add(new SheetMusicFile(resourceDataModel.Filename, songDataModel.Title, resourceDataModel.ResourceTypeID, resourceDataModel.ResourceType));
             }
         }
       }
