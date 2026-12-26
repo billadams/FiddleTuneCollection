@@ -6,31 +6,15 @@ public class Song
 {
   const short AudioResourceTypeID = 1;
   const short SheetMusicResourceTypeID = 2;
-  const short VideoResourceTypeID = 3;
+  const short YouTubeVideoResourceTypeID = 3;
 
   public int SongID { get; set; }
   public Guid SongGuid { get; set; }
   public string? Key { get; set; }
   public Resources.Resources? Resources { get; set; }
   public required string Title { get; set; }
-  //public List<Filter>? Filters { get; set; }
-  //public List<AudioFile>? AudioFiles { get; set; }
-  //public CoverArtFile? CoverArtFile { get; set; }
-  //public List<SheetMusicFile>? SheetMusicFiles { get; set; }
-  //public Video? Video { get; set; }
 
   public Song() { }
-
-  //public Song(int songID, List<AudioFile>? audioFiles, CoverArtFile? coverArtFile, List<Filter>? filters, List<SheetMusicFile>? sheetMusicFiles, string title, Video? video)
-  //{
-  //  SongID = songID;
-  //  AudioFiles = audioFiles;
-  //  CoverArtFile = coverArtFile;
-  //  Filters = filters;
-  //  SheetMusicFiles = sheetMusicFiles;
-  //  Title = title;
-  //  Video = video;
-  //}
 
   public Song(int songID, Guid songGuid, string? key, Resources.Resources? resources, string title)
   {
@@ -60,26 +44,26 @@ public class Song
 
       foreach (var songDataModel in group)
       {
-        if (songDataModel.Resource is not null) {
-          var resourceDataModel = songDataModel.Resource;
+        if (songDataModel.InternalResources is not null) {
+          var resourceDataModel = songDataModel.InternalResources;
           var resources =  new Resources.Resources();
 
           if (resourceDataModel.ResourceTypeID == AudioResourceTypeID)
-            {
-              var audioFiles = new List<AudioFile>();
-              audioFiles.Add(new AudioFile(resourceDataModel.Filename, songDataModel.Title, resourceDataModel.ResourceTypeID, resourceDataModel.ResourceType));
+          {
+            var audioFiles = new List<AudioFile>();
+            audioFiles.Add(new AudioFile(resourceDataModel.Filename, songDataModel.Title, resourceDataModel.ResourceTypeID, resourceDataModel.ResourceType));
 
-              resources.AudioFiles = audioFiles;
-            }
-            else if (resourceDataModel.ResourceTypeID == VideoResourceTypeID)
-            {
-              resources.Video = new Video(resourceDataModel.Filename.ToString());
-            }
-            else if (resourceDataModel.ResourceTypeID == SheetMusicResourceTypeID)
-            {
-              song.SheetMusicFiles ??= new List<SheetMusicFile>();
-              song.SheetMusicFiles.Add(new SheetMusicFile(resourceDataModel.Filename, songDataModel.Title, resourceDataModel.ResourceTypeID, resourceDataModel.ResourceType));
-            }
+            resources.AudioFiles = audioFiles;
+          }
+          else if (resourceDataModel.ResourceTypeID == YouTubeVideoResourceTypeID)
+          {
+            resources.Video = new Video(resourceDataModel.Filename.ToString());
+          }
+          else if (resourceDataModel.ResourceTypeID == SheetMusicResourceTypeID)
+          {
+          var sheetMusicFiles = new List<SheetMusicFile>();
+            sheetMusicFiles.Add(new SheetMusicFile(resourceDataModel.Filename, songDataModel.Title, resourceDataModel.ResourceTypeID, resourceDataModel.ResourceType));
+          }
         }
       }
 
