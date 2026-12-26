@@ -37,26 +37,18 @@ public class Database
     using SqlDataReader reader = command.ExecuteReader();
     while (reader.Read())
     {
-      int songID = reader.GetInt32(reader.GetOrdinal("SongID"));
+      int id = reader.GetInt32(reader.GetOrdinal("ID"));
       Guid songGuid = reader.GetGuid(reader.GetOrdinal("SongGuid"));
       var title = reader.GetString(reader.GetOrdinal("Title"));
-      Guid? filename = reader.IsDBNull(reader.GetOrdinal("Filename")) ? null : reader.GetGuid(reader.GetOrdinal("Filename"));
+      string? comment = reader.IsDBNull(reader.GetOrdinal("Comment")) ? null : reader.GetString(reader.GetOrdinal("Comment"));
+      string? key = reader.IsDBNull(reader.GetOrdinal("Key")) ? null : reader.GetString(reader.GetOrdinal("Key"));
+      string? filename = reader.IsDBNull(reader.GetOrdinal("Filename")) ? null : reader.GetString(reader.GetOrdinal("Filename"));
+      string? fileExtension = reader.IsDBNull(reader.GetOrdinal("FileExtension")) ? null : reader.GetString(reader.GetOrdinal("FileExtension"));
+      string? youTubeUrl = reader.IsDBNull(reader.GetOrdinal("YouTubeUrl")) ? null : reader.GetString(reader.GetOrdinal("YouTubeUrl"));
       int? resourceTypeID = reader.IsDBNull(reader.GetOrdinal("ResourceTypeID")) ? null : reader.GetInt32(reader.GetOrdinal("ResourceTypeID"));
       string? resourceType = reader.IsDBNull(reader.GetOrdinal("ResourceType")) ? null : reader.GetString(reader.GetOrdinal("ResourceType"));
-      string? songKey = reader.IsDBNull(reader.GetOrdinal("SongKey")) ? null : reader.GetString(reader.GetOrdinal("SongKey"));
 
-      ResourceDataModel? resource = null;
-      if (filename.HasValue && resourceTypeID.HasValue && !string.IsNullOrWhiteSpace(resourceType))
-      {
-        resource = new ResourceDataModel
-        {
-          Filename = filename.Value,
-          ResourceTypeID = resourceTypeID.Value,
-          ResourceType = resourceType
-        };
-      }
-
-      var song = new SongDataModel(songID, songGuid, title, songKey, resource);
+      var song = new SongDataModel(id, songGuid, title, comment, key, filename, fileExtension, youTubeUrl, resourceTypeID, resourceType);
 
       songs.Add(song);
     }
