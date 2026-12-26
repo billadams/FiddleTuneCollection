@@ -25,7 +25,7 @@ public class Database
 
   public List<SongDataModel> GetAllSongs()
   {
-    var songs = new List<SongDataModel>();
+    var songDataModels = new List<SongDataModel>();
 
     using var command = new SqlCommand("dbo.Pr_GetSongs", _connection);
     command.CommandType = CommandType.StoredProcedure;
@@ -48,14 +48,14 @@ public class Database
       int? resourceTypeID = reader.IsDBNull(reader.GetOrdinal("ResourceTypeID")) ? null : reader.GetInt32(reader.GetOrdinal("ResourceTypeID"));
       string? resourceType = reader.IsDBNull(reader.GetOrdinal("ResourceType")) ? null : reader.GetString(reader.GetOrdinal("ResourceType"));
 
-      var song = new SongDataModel(id, songGuid, title, comment, key, filename, fileExtension, youTubeUrl, resourceTypeID, resourceType);
+      var dataModel = new SongDataModel(id, songGuid, title, comment, key, filename, fileExtension, youTubeUrl, resourceTypeID, resourceType);
 
-      songs.Add(song);
+      songDataModels.Add(dataModel);
     }
 
     CloseConnection();
 
-    return songs;
+    return songDataModels;
   }
 
   private void OpenConnection()

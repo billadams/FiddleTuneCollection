@@ -47,15 +47,15 @@ public class Song
 
       foreach (var songDataModel in group)
       {
-        if (songDataModel.Filename is not null) {
+        if (!string.IsNullOrWhiteSpace(songDataModel.Filename))
+        {
           var resources =  new Resources.Resources();
 
           if (songDataModel.ResourceTypeID == AudioResourceTypeID)
           {
-            var audioFiles = new List<AudioFile>();
-            audioFiles.Add(new AudioFile($"{songDataModel.Filename}.{songDataModel.FileExtension}", songDataModel.Title, songDataModel.ResourceTypeID.Value, songDataModel.ResourceType!));
+            resources.AudioFiles ??= new List<AudioFile>();
 
-            resources.AudioFiles = audioFiles;
+            resources.AudioFiles.Add(new AudioFile($"{songDataModel.Filename}.{songDataModel.FileExtension}", songDataModel.Title, songDataModel.ResourceTypeID.Value, songDataModel.ResourceType!));
           }
           else if (songDataModel.ResourceTypeID == YouTubeVideoResourceTypeID)
           {
@@ -68,6 +68,8 @@ public class Song
 
             resources.SheetMusicFiles = sheetMusicFiles;
           }
+
+          song.Resources = resources;
         }
       }
 
