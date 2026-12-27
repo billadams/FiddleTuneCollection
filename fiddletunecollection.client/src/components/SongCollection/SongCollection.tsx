@@ -13,9 +13,9 @@ function SongCollection({ headingLevel, songs }: SongCollectionProps) {
 
     return (
         <div className={styles.songs}>
-            {songs?.map((song, index) => (
+            {songs?.map((song) => (
                 <SongCard
-                    key={`${song.title}-${song.id}-${index}`}
+                    key={`${song.songGuid}`}
                     headingLevel={headingLevel}
                     song={song}
                 />

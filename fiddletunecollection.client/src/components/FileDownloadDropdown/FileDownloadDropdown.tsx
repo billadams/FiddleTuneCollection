@@ -9,7 +9,7 @@ import styles from './FileDownloadDropdown.module.css';
 
 interface DownloadOption {
     filename: string;
-    title: string;
+    resourceTitle: string;
     url: string;
 }
 
@@ -39,7 +39,7 @@ function FileDownloadDropdown({ options }: FileDownloadDropdownProps) {
     }, []);
 
     const handleDownload = async (option: DownloadOption) => {
-        setDownloading(option.title);
+        setDownloading(option.resourceTitle);
         try {
             const response = await fetch(option.url);
             if (!response.ok) {
@@ -79,7 +79,7 @@ function FileDownloadDropdown({ options }: FileDownloadDropdownProps) {
                             className={styles.showDownloadsButton}
                         >
                             <FontAwesomeIcon icon={faFileArrowDown} />
-                            {downloading === option.title
+                            {downloading === option.resourceTitle
                                 ? 'Downloading...'
                                 : 'Download Sheet Music'}
                         </button>
@@ -123,9 +123,9 @@ function FileDownloadDropdown({ options }: FileDownloadDropdownProps) {
                                         <FontAwesomeIcon
                                             icon={faFileArrowDown}
                                         />
-                                        {downloading === option.title
+                                        {downloading === option.resourceTitle
                                             ? 'Downloading...'
-                                            : option.title}
+                                            : option.resourceTitle}
                                     </button>
                                 </li>
                             ))}

@@ -19,7 +19,7 @@ interface IFile {
 }
 
 interface IFileResource {
-    title: string;
+    resourceTitle: string;
     resourceTypeID: number;
     resourceType: string;
 }
@@ -69,7 +69,7 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                     />
                   ) : (
                     <img
-                        src={'https://placehold.co/275x275'}
+                        src={'https://placehold.co/253x253'}
                         alt={`${song.title} cover art`}
                         className={styles.coverArt}
                         width='253'
@@ -105,7 +105,7 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                     <FileDownloadDropdown
                         options={song.resources.sheetMusicFiles.map((sheetMusic) => ({
                             filename: sheetMusic.fileName,
-                            title: sheetMusic.title,
+                            resourceTitle: sheetMusic.resourceTitle,
                             url: `api/file/download/${sheetMusic.fileName}`,
                         }))}
                     />

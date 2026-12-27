@@ -46,17 +46,19 @@ public class Song
       {
         if (!string.IsNullOrWhiteSpace(songDataModel.Filename))
         {
+          string resourceTitle = !string.IsNullOrWhiteSpace(songDataModel.ResourceTitle) ? songDataModel.ResourceTitle : songDataModel.Title;
+
           if (songDataModel.ResourceTypeID == AudioResourceTypeID)
           {
             resources.AudioFiles ??= new List<AudioFile>();
 
-            resources.AudioFiles.Add(new AudioFile($"{songDataModel.Filename}.{songDataModel.FileExtension}", songDataModel.Title, songDataModel.ResourceTypeID.Value, songDataModel.ResourceType!));
+            resources.AudioFiles.Add(new AudioFile($"{songDataModel.Filename}.{songDataModel.FileExtension}", resourceTitle, songDataModel.ResourceTypeID.Value, songDataModel.ResourceType!));
           }
           else if (songDataModel.ResourceTypeID == SheetMusicResourceTypeID)
           {
             resources.SheetMusicFiles ??= new List<SheetMusicFile>();
 
-            resources.SheetMusicFiles.Add(new SheetMusicFile($"{songDataModel.Filename}.{songDataModel.FileExtension}", songDataModel.Title, songDataModel.ResourceTypeID.Value, songDataModel.ResourceType!));
+            resources.SheetMusicFiles.Add(new SheetMusicFile($"{songDataModel.Filename}.{songDataModel.FileExtension}", resourceTitle, songDataModel.ResourceTypeID.Value, songDataModel.ResourceType!));
           }
         }
 

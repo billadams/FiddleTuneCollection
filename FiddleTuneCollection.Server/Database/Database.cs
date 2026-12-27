@@ -47,8 +47,9 @@ public class Database
       string? youTubeUrl = reader.IsDBNull(reader.GetOrdinal("YouTubeUrl")) ? null : reader.GetString(reader.GetOrdinal("YouTubeUrl"));
       int? resourceTypeID = reader.IsDBNull(reader.GetOrdinal("ResourceTypeID")) ? null : reader.GetInt32(reader.GetOrdinal("ResourceTypeID"));
       string? resourceType = reader.IsDBNull(reader.GetOrdinal("ResourceType")) ? null : reader.GetString(reader.GetOrdinal("ResourceType"));
+      string? resourceTitle = reader.IsDBNull(reader.GetOrdinal("ResourceTitle")) ? null : reader.GetString(reader.GetOrdinal("ResourceTitle"));
 
-      var dataModel = new SongDataModel(id, songGuid, title, comment, key, filename, fileExtension, youTubeUrl, resourceTypeID, resourceType);
+      var dataModel = new SongDataModel(id, songGuid, title, comment, key, filename, fileExtension, youTubeUrl, resourceTypeID, resourceType, resourceTitle);
 
       songDataModels.Add(dataModel);
     }

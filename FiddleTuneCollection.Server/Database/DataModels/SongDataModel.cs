@@ -12,8 +12,9 @@ public class SongDataModel
   public string? YouTubeUrl { get; set; }
   public int? ResourceTypeID { get; set; }
   public string? ResourceType { get; set; }
+  public string? ResourceTitle { get; set; }
 
-  public SongDataModel(int id, Guid songGuid, string title, string? comment, string? key, string? fileName, string? fileExtension, string? youTubeUrl, int? resourceTypeID, string? resourceType)
+  public SongDataModel(int id, Guid songGuid, string title, string? comment, string? key, string? fileName, string? fileExtension, string? youTubeUrl, int? resourceTypeID, string? resourceType, string? resourceTitle)
   {
     ID = id;
     SongGuid = songGuid;
@@ -25,5 +26,6 @@ public class SongDataModel
     YouTubeUrl = youTubeUrl;
     ResourceTypeID = resourceTypeID;
     ResourceType = resourceType;
+    ResourceTitle = resourceTitle;
   }
 }
