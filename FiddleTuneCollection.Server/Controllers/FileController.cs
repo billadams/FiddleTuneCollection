@@ -17,7 +17,7 @@ public class FileController : ControllerBase
   public async Task<IActionResult> Download(string fileName)
   {
     var safeFileName = Path.GetFileName(fileName);
-    var filePath = Path.Combine(_fileStorageDirectory, "Downloads", safeFileName);
+    var filePath = Path.Combine(_fileStorageDirectory, "downloads", "sheet_music", safeFileName);
 
     if (!System.IO.File.Exists(filePath))
     {

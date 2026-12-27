@@ -6,7 +6,7 @@ export interface AudioPlayerProps {
 }
 
 function AudioPlayer({ fileName }: AudioPlayerProps) {
-    const audioUrl = `${import.meta.env.VITE_API_BASE_URL}/api/audio/${fileName}`;
+    const audioUrl = `/api/audio/stream/${fileName}`;
 
     return (
         <Rh5AudioPlayer src={audioUrl} onPlay={() => console.log('onPlay')} />

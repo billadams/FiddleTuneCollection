@@ -6,17 +6,17 @@ namespace FiddleTuneCollection.Server.Controllers;
 [ApiController]
 public class AudioController : ControllerBase
 {
-  private readonly IWebHostEnvironment _env;
+  private readonly string _fileStorageDirectory;
 
-  public AudioController(IWebHostEnvironment env)
+  public AudioController(IConfiguration configuration)
   {
-    _env = env;
+    _fileStorageDirectory = configuration["FileStorage:Directory"] ?? throw new InvalidOperationException("File storage directory is not configured.");
   }
 
   [HttpGet("stream/{fileName}")]
-  public JsonResult StreamAudio(string fileName)
+  public async Task<IActionResult> StreamAudio(string fileName)
   {
-    var filePath = Path.Combine(_env.ContentRootPath, "AudioFiles", fileName);
+    var filePath = Path.Combine(_fileStorageDirectory, "audio", "streaming", fileName);
 
     if (!System.IO.File.Exists(filePath))
     {
@@ -26,9 +26,9 @@ public class AudioController : ControllerBase
     // EnableFileStreamResult or FileStream supports range requests (seeking)
     var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
 
-    var file = File(stream, "audio/mpeg", enableRangeProcessing: true);
+    return File(stream, "audio/mpeg", enableRangeProcessing: true);
 
-    return new JsonResult(new { audioFile = file });
+    //return new JsonResult(new { audioFile = file });
 
     //var fileBytes = System.IO.File.ReadAllBytes(filePath);
     //var base64String = Convert.ToBase64String(fileBytes);
