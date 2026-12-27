@@ -14,7 +14,7 @@ public class FileController : ControllerBase
   }
 
   [HttpGet("download/{fileName}")]
-  public async Task<IActionResult> DownloadPdf(string fileName)
+  public async Task<IActionResult> Download(string fileName)
   {
     var safeFileName = Path.GetFileName(fileName);
     var filePath = Path.Combine(_fileStorageDirectory, "Downloads", safeFileName);
