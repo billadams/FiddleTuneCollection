@@ -30,19 +30,19 @@ interface SheetMusicFile extends IFileResource, IFile {}
 interface Video extends IVideo {}
 
 interface Resources {
-  audioFiles?: AudioFile[];
-  coverArtFile?: CoverArtFile;
-  sheetMusicFiles?: SheetMusicFile[];
-  video?: Video;
+    audioFiles?: AudioFile[];
+    coverArtFile?: CoverArtFile;
+    sheetMusicFiles?: SheetMusicFile[];
+    video?: Video;
 }
 
 export interface Song {
-  id: number;
-  songGuid: string;
-  title: string;
-  comment?: string;
-  key?: string;
-  resources?: Resources;
+    id: number;
+    songGuid: string;
+    title: string;
+    comment?: string;
+    key?: string;
+    resources?: Resources;
 }
 
 export interface SongCardProps {
@@ -57,25 +57,25 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                 <div className={styles.videoWrapper}>
                     <VideoPlayer url={song.resources.video.url} />
                 </div>
-            ) : ( 
+            ) : (
                 <div className={styles.imageWrapper}>
-                  {song.resources?.coverArtFile?.fileName ? (
-                    <img
-                        src={song.resources.coverArtFile.fileName}
-                        alt={`${song.title} cover art`}
-                        className={styles.coverArt}
-                        width='253'
-                        height='253'
-                    />
-                  ) : (
-                    <img
-                        src={'https://placehold.co/253x253'}
-                        alt={`${song.title} cover art`}
-                        className={styles.coverArt}
-                        width='253'
-                        height='253'
-                    />
-                  )}
+                    {song.resources?.coverArtFile?.fileName ? (
+                        <img
+                            src={song.resources.coverArtFile.fileName}
+                            alt={`${song.title} cover art`}
+                            className={styles.coverArt}
+                            width='253'
+                            height='253'
+                        />
+                    ) : (
+                        <img
+                            src={'https://placehold.co/253x253'}
+                            alt={`${song.title} cover art`}
+                            className={styles.coverArt}
+                            width='253'
+                            height='253'
+                        />
+                    )}
                 </div>
             )}
             <Heading
@@ -84,7 +84,7 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                 classNames={styles.heading}
             />
             <div className={styles.body}>
- {/*                {song.filters && song.filters.length > 0 ? (
+                {/*                {song.filters && song.filters.length > 0 ? (
                     <div className={styles.metadata}>
                         {song.filters.map((filter) => (
                             <span key={`${filter.name}-${filter.value}`}>
@@ -93,7 +93,8 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                         ))}
                     </div>
                 ) : null} */}
-                {song.resources?.audioFiles && song.resources.audioFiles.length > 0 ? (
+                {song.resources?.audioFiles &&
+                song.resources.audioFiles.length > 0 ? (
                     <div className={styles.audioPlayer}>
                         {/* TODO: Temporary single file implementation for simplicity. */}
                         <AudioPlayer
@@ -101,13 +102,16 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                         />
                     </div>
                 ) : null}
-                {song.resources?.sheetMusicFiles && song.resources.sheetMusicFiles.length > 0 ? (
+                {song.resources?.sheetMusicFiles &&
+                song.resources.sheetMusicFiles.length > 0 ? (
                     <FileDownloadDropdown
-                        options={song.resources.sheetMusicFiles.map((sheetMusic) => ({
-                            filename: sheetMusic.fileName,
-                            resourceTitle: sheetMusic.resourceTitle,
-                            url: `api/file/download/${sheetMusic.fileName}`,
-                        }))}
+                        options={song.resources.sheetMusicFiles.map(
+                            (sheetMusic) => ({
+                                filename: sheetMusic.fileName,
+                                resourceTitle: sheetMusic.resourceTitle,
+                                url: `api/file/download/${sheetMusic.fileName}`,
+                            })
+                        )}
                     />
                 ) : null}
             </div>
