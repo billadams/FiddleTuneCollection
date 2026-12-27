@@ -1,4 +1,5 @@
-﻿using FiddleTuneCollection.Server.Models.Resources;
+﻿using FiddleTuneCollection.Server.Database.DataModels;
+using FiddleTuneCollection.Server.Models.Resources;
 
 namespace FiddleTuneCollection.Server.Models;
 
@@ -10,20 +11,19 @@ public class Song
 
   public int ID { get; set; }
   public Guid SongGuid { get; set; }
-  public required string Title { get; set; }
+  public string Title { get; set; }
   public string? Comment { get; set; }
   public string? Key { get; set; }
   public Resources.Resources? Resources { get; set; }
 
-  public Song() { }
-
-  public Song(int songID, Guid songGuid, string? key, Resources.Resources? resources, string title)
+  public Song(int songID, Guid songGuid, string title, string? comment, string? key, Resources.Resources? resources)
   {
     ID = songID;
     SongGuid = songGuid;
+    Title = title;
+    Comment = comment;
     Key = key;
     Resources = resources;
-    Title = title;
   }
 
   public static List<Song> GetSongs()
@@ -32,46 +32,41 @@ public class Song
     var songDataModels = database.GetAllSongs();
     var songs = new List<Song>();
 
-    var groupedSongDataModels = songDataModels.GroupBy(s => s.SongGuid);
+    IEnumerable<IGrouping<Guid, SongDataModel>> groupedSongDataModels = Enumerable.Empty<IGrouping<Guid, SongDataModel>>();
+    groupedSongDataModels = songDataModels.GroupBy(s => s.SongGuid);
 
     songs = [.. groupedSongDataModels.Select(group =>
     {
       var firstSongDataModel = group.First();
-      var song = new Song()
-      {
-        ID = firstSongDataModel.ID,
-        Title = firstSongDataModel.Title,
-        Comment = firstSongDataModel.Comment,
-        Key = firstSongDataModel.Key,
-      };
+      var song = new Song(firstSongDataModel.ID, firstSongDataModel.SongGuid, firstSongDataModel.Title, firstSongDataModel.Comment, firstSongDataModel.Key, new Models.Resources.Resources());
+
+      var resources =  new Resources.Resources();
 
       foreach (var songDataModel in group)
       {
         if (!string.IsNullOrWhiteSpace(songDataModel.Filename))
         {
-          var resources =  new Resources.Resources();
-
           if (songDataModel.ResourceTypeID == AudioResourceTypeID)
           {
             resources.AudioFiles ??= new List<AudioFile>();
 
             resources.AudioFiles.Add(new AudioFile($"{songDataModel.Filename}.{songDataModel.FileExtension}", songDataModel.Title, songDataModel.ResourceTypeID.Value, songDataModel.ResourceType!));
           }
-          else if (songDataModel.ResourceTypeID == YouTubeVideoResourceTypeID)
-          {
-            resources.Video = new Video(songDataModel.YouTubeUrl!);
-          }
           else if (songDataModel.ResourceTypeID == SheetMusicResourceTypeID)
           {
-          var sheetMusicFiles = new List<SheetMusicFile>();
-            sheetMusicFiles.Add(new SheetMusicFile($"{songDataModel.Filename}.{songDataModel.FileExtension}", songDataModel.Title, songDataModel.ResourceTypeID.Value, songDataModel.ResourceType!));
+            resources.SheetMusicFiles ??= new List<SheetMusicFile>();
 
-            resources.SheetMusicFiles = sheetMusicFiles;
+            resources.SheetMusicFiles.Add(new SheetMusicFile($"{songDataModel.Filename}.{songDataModel.FileExtension}", songDataModel.Title, songDataModel.ResourceTypeID.Value, songDataModel.ResourceType!));
           }
+        }
 
-          song.Resources = resources;
+        if (songDataModel.ResourceTypeID == YouTubeVideoResourceTypeID && !string.IsNullOrWhiteSpace(songDataModel.YouTubeUrl))
+        {
+          resources.Video = new Video(songDataModel.YouTubeUrl);
         }
       }
+
+      song.Resources = resources;
 
       return song;
     })];

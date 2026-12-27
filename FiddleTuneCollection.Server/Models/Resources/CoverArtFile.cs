@@ -4,9 +4,9 @@ namespace FiddleTuneCollection.Server.Models.Resources;
 
 public class CoverArtFile : IFile
 {
-  public Guid FileName { get; set; }
+  public string FileName { get; set; }
 
-  public CoverArtFile(Guid fileName)
+  public CoverArtFile(string fileName)
   {
     FileName = fileName;
   }

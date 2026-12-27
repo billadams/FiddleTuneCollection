@@ -5,7 +5,7 @@ namespace FiddleTuneCollection.Server.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class FiddleTuneCollectionController : ControllerBase
+public class SongCollectionController : ControllerBase
 {
   [HttpGet]
   public JsonResult Get()
