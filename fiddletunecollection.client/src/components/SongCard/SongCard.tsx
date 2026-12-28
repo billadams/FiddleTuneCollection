@@ -52,7 +52,7 @@ export interface SongCardProps {
 
 function SongCard({ headingLevel, song }: SongCardProps) {
     return (
-        <div className={styles.card} key={`${song.title}-${song.id}`}>
+        <div className={`${styles.card} ${song.resources?.video?.url ? styles.videoCard : ''}`} key={`${song.title}-${song.id}`}>
             {song.resources?.video?.url ? (
                 <div className={styles.videoWrapper}>
                     <VideoPlayer url={song.resources.video.url} />
@@ -64,16 +64,16 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                             src={song.resources.coverArtFile.fileName}
                             alt={`${song.title} cover art`}
                             className={styles.coverArt}
-                            width='253'
-                            height='253'
+                            width='275'
+                            height='275'
                         />
                     ) : (
                         <img
-                            src={'https://placehold.co/253x253'}
+                            src={'https://placehold.co/275x275'}
                             alt={`${song.title} cover art`}
                             className={styles.coverArt}
-                            width='253'
-                            height='253'
+                            width='275'
+                            height='275'
                         />
                     )}
                 </div>

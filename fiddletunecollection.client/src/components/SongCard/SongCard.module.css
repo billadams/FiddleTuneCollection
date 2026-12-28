@@ -1,12 +1,15 @@
 .card {
-    flex: 1 1;
+    grid-column: span 3;
     border: 1px solid #e5e4e7;
-    padding: 1%;
-    margin-bottom: 1rem;
+    padding: .75rem;
 
     h3 {
         margin-bottom: 0.5rem;
     }
+}
+
+.videoCard {
+grid-column: span 4;
 }
 
 .imageWrapper {
@@ -16,14 +19,14 @@
 
 @media screen and (min-width: 768px) {
     .videoWrapper {
-        height: 253.13px;
-        width: 450px;
+/*        height: 253.13px;*/
+/*        width: 450px;*/
     }
 }
 
 .coverArt {
-    height: 253.13px;
-    width: 253.13px;
+/*    height: 253.13px;*/
+/*    width: 253.13px;*/
 }
 
 .body {
