@@ -48,11 +48,13 @@ export interface Song {
 export interface SongCardProps {
     headingLevel: 1 | 2 | 3 | 4 | 5 | 6;
     song: Song;
+    playingNow: boolean;
+    setPlayingNow: (value: boolean) => void;
 }
 
-function SongCard({ headingLevel, song }: SongCardProps) {
+function SongCard({ headingLevel, song, playingNow, setPlayingNow }: SongCardProps) {
     return (
-        <div className={`${styles.card} ${song.resources?.video?.url ? styles.videoCard : ''}`} key={`${song.title}-${song.id}`}>
+        <div className={`${styles.card} ${song.resources?.video?.url ? styles.videoCard : ''} ${playingNow ? styles.playingNow : ''}`} key={`${song.title}-${song.id}`}>
             {song.resources?.video?.url ? (
                 <div className={styles.videoWrapper}>
                     <VideoPlayer url={song.resources.video.url} />
@@ -99,6 +101,7 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                         {/* TODO: Temporary single file implementation for simplicity. */}
                         <AudioPlayer
                             fileName={song.resources.audioFiles?.[0]?.fileName}
+                            setPlayingNow={setPlayingNow}
                         />
                     </div>
                 ) : null}

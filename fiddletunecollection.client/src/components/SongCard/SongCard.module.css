@@ -78,3 +78,8 @@ grid-column: span 6;
 .audioPlayer {
     margin-bottom: 0.5rem;
 }
+
+.playingNow
+{
+  box-shadow: 0 0 15px 2px rgba(56, 189, 248, 0.4);
+}
