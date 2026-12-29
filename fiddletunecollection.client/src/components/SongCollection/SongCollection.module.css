@@ -1,6 +1,11 @@
-.songs {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 1%;
+.songs
+{
   margin-bottom: 2rem;
+
+  @media screen and (min-width: 768px)
+  {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1%;
+  }
 }

@@ -65,15 +65,15 @@ function SongCard({ headingLevel, song }: SongCardProps) {
                             alt={`${song.title} cover art`}
                             className={styles.coverArt}
                             width='275'
-                            height='275'
+                            height='220'
                         />
                     ) : (
                         <img
-                            src={'https://placehold.co/275x275'}
+                            src={'https://placehold.co/275x220'}
                             alt={`${song.title} cover art`}
                             className={styles.coverArt}
                             width='275'
-                            height='275'
+                            height='220'
                         />
                     )}
                 </div>

@@ -1,20 +1,42 @@
-.card {
-    grid-column: span 3;
-    border: 1px solid #e5e4e7;
-    padding: .75rem;
+.card
+{
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e4e7;
+  padding: .75rem;
+  margin-bottom: 1rem;
 
-    h3 {
-        margin-bottom: 0.5rem;
-    }
+  @media screen and (min-width: 768px)
+  {
+    grid-column: span 3;
+    margin-bottom: 0;
+  }
+
+/*  @media screen and (min-width: 1024px)
+  {
+    grid-column: span 4;
+  }*/
+
+  h3
+  {
+    margin-bottom: 0.5rem;
+  }
 }
 
 .videoCard {
-grid-column: span 4;
+grid-column: span 6;
 }
 
 .imageWrapper {
     display: flex;
     justify-content: center;
+}
+
+.videoWrapper {
+}
+
+.imageWrapper, .videoWrapper {
+  aspect-ratio: 16 / 9;
 }
 
 @media screen and (min-width: 768px) {
@@ -32,6 +54,7 @@ grid-column: span 4;
 .body {
     display: flex;
     flex-direction: column;
+    margin-top: auto;
 }
 
 .metadata {
