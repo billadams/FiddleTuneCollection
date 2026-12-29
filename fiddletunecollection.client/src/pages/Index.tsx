@@ -13,10 +13,11 @@ export async function loader(req: LoaderFunctionArgs) {
 
 function Index() {
     const songs = useLoaderData<typeof loader>();
+    const count = songs?.length ?? 0;
 
     return (
         <>
-            <Heading text='Fiddle Tunes' headingLevel={2} />
+            <Heading text={`Search Results: ${count}`} headingLevel={2} />
             <SongCollection headingLevel={3} songs={songs} />
         </>
     );
