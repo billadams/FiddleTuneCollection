@@ -48,16 +48,19 @@ export interface Song {
 export interface SongCardProps {
     headingLevel: 1 | 2 | 3 | 4 | 5 | 6;
     song: Song;
-    playingNow: boolean;
-    setPlayingNow: (value: boolean) => void;
+    playingNow: string | undefined;
+    handlePlayingNow: (value: string | undefined) => void;
 }
 
-function SongCard({ headingLevel, song, playingNow, setPlayingNow }: SongCardProps) {
+function SongCard({ headingLevel, song, playingNow, handlePlayingNow }: SongCardProps) {
     return (
-        <div className={`${styles.card} ${song.resources?.video?.url ? styles.videoCard : ''} ${playingNow ? styles.playingNow : ''}`} key={`${song.title}-${song.id}`}>
+        <div className={`${styles.card} ${song.resources?.video?.url ? styles.videoCard : ''} ${playingNow && ((playingNow === song.resources?.audioFiles?.[0]?.fileName) || (playingNow === song.resources?.video?.url)) ? styles.playingNow : ''}`} key={`${song.title}-${song.id}`}>
             {song.resources?.video?.url ? (
                 <div className={styles.videoWrapper}>
-                    <VideoPlayer url={song.resources.video.url} />
+                    <VideoPlayer 
+                      url={song.resources.video.url}
+                      handlePlayingNow={handlePlayingNow}
+                      />
                 </div>
             ) : (
                 <div className={styles.imageWrapper}>
@@ -101,7 +104,7 @@ function SongCard({ headingLevel, song, playingNow, setPlayingNow }: SongCardPro
                         {/* TODO: Temporary single file implementation for simplicity. */}
                         <AudioPlayer
                             fileName={song.resources.audioFiles?.[0]?.fileName}
-                            setPlayingNow={setPlayingNow}
+                            handlePlayingNow={handlePlayingNow}
                         />
                     </div>
                 ) : null}

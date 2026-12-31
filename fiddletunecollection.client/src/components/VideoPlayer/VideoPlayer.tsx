@@ -15,15 +15,19 @@ import {
 
 interface VideoPlayerProps {
     url: string;
+    handlePlayingNow: (value: string | undefined) => void;
 }
 
-function VideoPlayer({ url }: VideoPlayerProps) {
+function VideoPlayer({ url, handlePlayingNow }: VideoPlayerProps) {
     return (
         <MediaController style={{ width: '100%', aspectRatio: '16/9' }}>
             <ReactPlayer
                 slot='media'
                 src={url}
                 controls={true}
+                onPlay={() => handlePlayingNow(url)}
+                onEnded={() => handlePlayingNow(undefined)}
+                onPause={() => handlePlayingNow(undefined)}
                 style={{ width: '100%', height: '100%' }}
             />
             <MediaControlBar>
