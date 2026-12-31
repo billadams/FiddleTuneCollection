@@ -13,7 +13,7 @@ public class Database
   {
     try
     {
-      _connectionString = configuration["ConnectionStrings:AZURE_SQL_CONNECTIONSTRING"]!;
+      _connectionString = configuration["ConnectionStrings:LOCAL_SQL_CONNECTIONSTRING"]!;
       _connection = new SqlConnection(_connectionString);
     }
     catch (Exception ex)

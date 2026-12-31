@@ -52,15 +52,23 @@ export interface SongCardProps {
     handlePlayingNow: (value: string | undefined) => void;
 }
 
-function SongCard({ headingLevel, song, playingNow, handlePlayingNow }: SongCardProps) {
+function SongCard({
+    headingLevel,
+    song,
+    playingNow,
+    handlePlayingNow,
+}: SongCardProps) {
     return (
-        <div className={`${styles.card} ${song.resources?.video?.url ? styles.videoCard : ''} ${playingNow && ((playingNow === song.resources?.audioFiles?.[0]?.fileName) || (playingNow === song.resources?.video?.url)) ? styles.playingNow : ''}`} key={`${song.title}-${song.id}`}>
+        <div
+            className={`${styles.card} ${song.resources?.video?.url ? styles.videoCard : ''} ${playingNow && (playingNow === song.resources?.audioFiles?.[0]?.fileName || playingNow === song.resources?.video?.url) ? styles.playingNow : ''}`}
+            key={`${song.title}-${song.id}`}
+        >
             {song.resources?.video?.url ? (
                 <div className={styles.videoWrapper}>
-                    <VideoPlayer 
-                      url={song.resources.video.url}
-                      handlePlayingNow={handlePlayingNow}
-                      />
+                    <VideoPlayer
+                        url={song.resources.video.url}
+                        handlePlayingNow={handlePlayingNow}
+                    />
                 </div>
             ) : (
                 <div className={styles.imageWrapper}>

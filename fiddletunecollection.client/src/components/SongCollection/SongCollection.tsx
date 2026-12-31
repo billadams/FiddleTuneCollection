@@ -8,9 +8,9 @@ interface SongCollectionProps {
 }
 
 function SongCollection({ headingLevel, songs }: SongCollectionProps) {
-  // This should probably be the ID/SongGUID of the song playing (except yoink! videos are currently identified by URL). 
-  // Otherwise, all of the song cards will glow without the distinction.
-  const [playingNow, setPlayingNow] = useState<string | undefined>(undefined);
+    // This should probably be the ID/SongGUID of the song playing (except yoink! videos are currently identified by URL).
+    // Otherwise, all of the song cards will glow without the distinction.
+    const [playingNow, setPlayingNow] = useState<string | undefined>(undefined);
     // function sortSongsByTitle(songs: Song[]): Song[] {
     //     return [...songs].sort((a, b) => a.title.localeCompare(b.title));
     // }

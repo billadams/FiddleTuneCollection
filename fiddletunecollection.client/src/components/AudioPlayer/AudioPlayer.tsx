@@ -11,11 +11,11 @@ function AudioPlayer({ fileName, handlePlayingNow }: AudioPlayerProps) {
 
     return (
         <Rh5AudioPlayer
-          preload='metadata'
-          src={audioUrl}
-          onPlay={() => handlePlayingNow(fileName)}
-          onPause={() => handlePlayingNow(undefined)}
-          onEnded={() => handlePlayingNow(undefined)}
+            preload='metadata'
+            src={audioUrl}
+            onPlay={() => handlePlayingNow(fileName)}
+            onPause={() => handlePlayingNow(undefined)}
+            onEnded={() => handlePlayingNow(undefined)}
         />
     );
 }
