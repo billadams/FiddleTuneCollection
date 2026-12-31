@@ -37,7 +37,7 @@ public class Database
     using SqlDataReader reader = command.ExecuteReader();
     while (reader.Read())
     {
-      int id = reader.GetInt32(reader.GetOrdinal("ID"));
+      int id = reader.GetInt32(reader.GetOrdinal("SongID"));
       Guid songGuid = reader.GetGuid(reader.GetOrdinal("SongGuid"));
       var title = reader.GetString(reader.GetOrdinal("Title"));
       string? comment = reader.IsDBNull(reader.GetOrdinal("Comment")) ? null : reader.GetString(reader.GetOrdinal("Comment"));
