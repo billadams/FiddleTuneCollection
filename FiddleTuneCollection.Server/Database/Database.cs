@@ -27,7 +27,7 @@ public class Database
   {
     var songDataModels = new List<SongDataModel>();
 
-    using var command = new SqlCommand("dbo.Pr_GetSongs", _connection);
+    using var command = new SqlCommand("Song.Pr_GetSongs", _connection);
     command.CommandType = CommandType.StoredProcedure;
 
     // Add parameters when needed.
