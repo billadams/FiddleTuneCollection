@@ -1,6 +1,4 @@
 .card {
-    display: flex;
-    flex-direction: column;
     border: 1px solid #e5e4e7;
     padding: 0.75rem;
     margin-bottom: 1rem;

@@ -115,7 +115,14 @@ function SongCard({
                             handlePlayingNow={handlePlayingNow}
                         />
                     </div>
-                ) : null}
+                ) : 
+                    <div className={styles.audioPlayer} inert>
+                        <AudioPlayer
+                            fileName={undefined}
+                            handlePlayingNow={handlePlayingNow}
+                        />
+                    </div>
+                }
                 {song.resources?.sheetMusicFiles &&
                 song.resources.sheetMusicFiles.length > 0 ? (
                     <FileDownloadDropdown

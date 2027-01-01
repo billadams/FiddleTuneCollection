@@ -96,3 +96,9 @@ code {
     color: var(--text-h);
     font-size: 15px;
 }
+
+[inert]
+{
+  opacity: 0.5;
+  filter: grayscale(1);
+}

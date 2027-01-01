@@ -2,12 +2,15 @@ import { default as Rh5AudioPlayer } from 'react-h5-audio-player';
 import 'react-h5-audio-player/lib/styles.css';
 
 export interface AudioPlayerProps {
-    fileName: string;
+    fileName: string | undefined;
     handlePlayingNow: (value: string | undefined) => void;
 }
 
 function AudioPlayer({ fileName, handlePlayingNow }: AudioPlayerProps) {
-    const audioUrl = `/api/audio/stream/${fileName}`;
+    let audioUrl: string | undefined = undefined;
+  if (fileName) {
+    audioUrl = `/api/audio/stream/${fileName}`;
+  }
 
     return (
         <Rh5AudioPlayer
