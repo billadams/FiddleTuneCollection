@@ -7,6 +7,7 @@ const router = createBrowserRouter([
         path: '/',
         Component: App,
         loader: IndexLoader,
+        HydrateFallback: () => null,
         children: [{ index: true, Component: Index }],
     },
 ]);
