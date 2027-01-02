@@ -7,7 +7,9 @@
         "dev": "vite",
         "build": "tsc -b && vite build",
         "lint": "eslint .",
-        "preview": "vite preview"
+        "preview": "vite preview",
+        "prettier-check": "pnpm prettier --check .",
+        "prettier-write": "pnpm prettier --write ."
     },
     "dependencies": {
         "@fortawesome/fontawesome-svg-core": "^7.3.1",
