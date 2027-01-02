@@ -4,6 +4,6 @@
     @media screen and (min-width: 768px) {
         display: grid;
         grid-template-columns: repeat(12, 1fr);
-        gap: .5% 1%;
+        gap: 0.5% 1%;
     }
 }

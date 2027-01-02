@@ -97,8 +97,7 @@ code {
     font-size: 15px;
 }
 
-[inert]
-{
-  opacity: 0.5;
-  filter: grayscale(1);
+[inert] {
+    opacity: 0.5;
+    filter: grayscale(1);
 }

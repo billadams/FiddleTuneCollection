@@ -8,9 +8,9 @@ export interface AudioPlayerProps {
 
 function AudioPlayer({ fileName, handlePlayingNow }: AudioPlayerProps) {
     let audioUrl: string | undefined = undefined;
-  if (fileName) {
-    audioUrl = `/api/audio/stream/${fileName}`;
-  }
+    if (fileName) {
+        audioUrl = `/api/audio/stream/${fileName}`;
+    }
 
     return (
         <Rh5AudioPlayer

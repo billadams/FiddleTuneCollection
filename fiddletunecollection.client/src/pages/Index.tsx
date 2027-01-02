@@ -11,9 +11,7 @@ export async function loader(req: LoaderFunctionArgs) {
     return songs;
 }
 
-export interface IndexProps {
-
-}
+export interface IndexProps {}
 
 function Index() {
     const songs = useLoaderData<typeof loader>();
