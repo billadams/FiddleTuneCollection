@@ -2,6 +2,7 @@ import AudioPlayer from '../AudioPlayer/AudioPlayer';
 import Heading from '../Heading/Heading';
 import FileDownloadDropdown from '../FileDownloadDropdown/FileDownloadDropdown';
 import VideoPlayer from '../VideoPlayer/VideoPlayer';
+import defaultCoverArt from '../../assets/music-note-background.jpg';
 import styles from './SongCard.module.css';
 
 // @ts-ignore
@@ -82,8 +83,8 @@ function SongCard({
                         />
                     ) : (
                         <img
-                            src={'https://placehold.co/275x220'}
-                            alt={`${song.title} cover art`}
+                            src={defaultCoverArt}
+                            alt='Default cover art'
                             className={styles.coverArt}
                             width='275'
                             height='220'

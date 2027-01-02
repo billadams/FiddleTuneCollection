@@ -11,6 +11,10 @@ export async function loader(req: LoaderFunctionArgs) {
     return songs;
 }
 
+export interface IndexProps {
+
+}
+
 function Index() {
     const songs = useLoaderData<typeof loader>();
     const count = songs?.length ?? 0;
