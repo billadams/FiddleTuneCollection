@@ -9,7 +9,6 @@
     <BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
   </PropertyGroup>
   <ItemGroup>
-    <Folder Include="public\" />
     <Folder Include="src\components\AudioPlayer\" />
     <Folder Include="src\components\Button\" />
     <Folder Include="src\components\VideoPlayer\" />
